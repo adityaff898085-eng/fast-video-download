@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast Video Download</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10152b;
+ color:white;
+}
+header{
+ text-align:center;
+ padding:25px 10px;
+ background:#191f3e;
+}
+header h1{color:#70a5ff;margin:5px}
+header p{color:#c4c9df}
+.container{
+ max-width:500px;
+ margin:35px auto;
+ padding:22px;
+ background:#202849;
+ border-radius:18px;
+}
+h2{text-align:center}
+.platforms{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:22px 0;
+}
+.platforms span{
+ background:#303c60;
+ padding:12px;
+ border-radius:10px;
+ font-weight:bold;
+}
+input,select,button{
+ width:100%;
+ padding:15px;
+ margin:10px 0;
+ border:0;
+ border-radius:9px;
+ font-size:16px;
+}
+input,select{
+ background:#f1f3fa;
+ color:#111;
+}
+button{
+ background:#477dff;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+#message{
+ text-align:center;
+ color:#ffd477;
+ line-height:1.6;
+}
+.note{
+ color:#c3c9df;
+ font-size:13px;
+ line-height:1.6;
+ text-align:center;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ Fast Video Download</h1>
+<p>Simple • Fast • Easy</p>
+</header>
+
+<div class="container">
+<h2>Download Your Video</h2>
+
+<div class="platforms">
+<span>▶ YouTube</span>
+<span>f Facebook</span>
+<span>◎ Instagram</span>
+</div>
+
+<label>Paste Your Video Link</label>
+<input id="videoLink"
+type="url"
+placeholder="Paste video URL here">
+
+<label>Select Video Quality</label>
+<select id="quality">
+<option value="360p">360p</option>
+<option value="480p">480p</option>
+<option value="720p">720p HD</option>
+<option value="1080p">1080p Full HD</option>
+</select>
+
+<button onclick="downloadVideo()">
+⬇ Download Video
+</button>
+
+<p id="message">
+Paste a supported video file link to begin.
+</p>
+
+<p class="note">
+Only download videos that you own or have permission to download.
+Platform links require supported official download services.
+</p>
+</div>
+
+<footer>
+© 2026 Fast Video Download
+<br>Made with ❤️
+</footer>
+
+<script>
+function downloadVideo(){
+ const link=document.getElementById("videoLink").value.trim();
+ const quality=document.getElementById("quality").value;
+ const message=document.getElementById("message");
+
+ if(!link){
+   message.innerText="Please paste a video link first.";
+   return;
+ }
+
+ try{
+   const url=new URL(link);
+   if(url.protocol!=="https:" && url.protocol!=="http:"){
+     throw new Error();
+   }
+
+   const supportedFile=/\.(mp4|webm|mov)(\?.*)?$/i.test(url.pathname);
+
+   if(supportedFile){
+     message.innerText="Opening your video file. Selected quality: "+quality;
+     window.open(url.href,"_blank");
+   }else{
+     message.innerText="This platform link needs an authorized download service. Direct downloading is not available yet.";
+   }
+ }catch(e){
+   message.innerText="Please enter a valid video URL.";
+ }
+}
+</script>
+
+</body>
+  </html>
+  
